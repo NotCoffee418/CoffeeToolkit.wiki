@@ -1,5 +1,3 @@
-# Progress.ProgressTracker
-
 ProgressTracker calculate and display the progress of a running task on any user interface.
 
 You input the total amount of items to be processed and send an increment signal or define how many items have been processed to update the progress.  
