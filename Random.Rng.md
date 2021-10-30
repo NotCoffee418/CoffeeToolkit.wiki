@@ -1,4 +1,4 @@
-### Random.Rng
+
 The Rng class provives an simplified interface to the .NET's `System.Security.Cryptography.System.Security.Cryptography`.  
 This class allows you to easily generate randoms of various types.
 
