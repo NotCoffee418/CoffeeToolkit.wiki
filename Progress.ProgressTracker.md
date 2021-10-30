@@ -14,7 +14,7 @@ void ProcessItems() {
     var progressTracker = new ProgressTracker(totalItems);
     
     // Handle progress changed
-    progressTrackerProgressChanged += (sender, args) =>
+    progress.TrackerProgressChanged += (sender, args) =>
     {
         Console.WriteLine(
             $"Completed {args.ItemsProcessed} of {args.TotalItems}. {args.ProgressPercentage}% Done.");
