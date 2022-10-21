@@ -1,7 +1,7 @@
 DateTimeRounder is a tool which helps to round a DateTime to the nearest minute, hour, day or any other TimeSpan between 1ms and 1 day you need.  
 Values larger than 1 day are not restricted but become inaccurate, so it's not recommended.
 
-## Usage
+## Rounding
 ```csharp
 using CoffeeToolkit.Time;
 using CoffeeToolkit.Data.Time; // optional: for predefined timespans
@@ -48,3 +48,20 @@ void DateTimeRounderExamplesWithExtension()
     // Output: 21/10/2021 11:00:00
 }
 ```
+
+## Start & End of the month
+You can get the first and last milisecond of a month DateTime using `GetStartOfMonth(year, month)` and `GetEndOfMonth(year, month)`.  
+Extension methods are also available: `dateTimeInstance.StartOfMonth()` and `dateTimeInstance.EndOfMonth()`
+
+```csharp
+// Returns: 2020-01-01 0:00:00
+DateTime.Parse("2020-01-15").StartOfMonth();
+DateTimeRounder.GetStartOfMonth(2020, 1);
+
+// Returns: 2020-01-31 23:59:59.999
+DateTime.Parse("2020-01-15").EndOfMonth();
+DateTimeRounder.GetEndOfMonth(2020, 1);
+```
+
+
+
