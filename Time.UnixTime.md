@@ -1,37 +1,18 @@
-Convert DateTime to unix timestamp as int and vice versa.
+Shortcut functions to .NET's implementation for converting DateTime to UnixTime and back.
+The following methods are made accessible through CoffeeToolkit.Time.
 
-## Usage
 ```csharp
-using CoffeeToolkit.Time;
+// UnixTime class
+long UnixTime.FromDateTimeToSeconds(DateTime dt, bool castToUtc = false);
+long UnixTime.FromDateTimeToMilliseconds(DateTime dt, bool castToUtc = false);
+DateTime SecondsToDateTimeUtc(long unixTimeSeconds);
+DateTime MillisecondsToDateTimeUtc(long unixTimeMilliseconds);
 
-void DateTimeConversions() {
-    // Input
-    DateTime sampleTime = DateTime.Parse("2021-10-21 10:34:12.731");
-    int sampleUnixTimestamp = 1413202355;
-
-    // To Timestamp
-    int unixTimestamp = UnixTime.FromDateTime(sampleTime);
-    Console.WriteLine(unixTimestamp);
-    // Output: 1634812452
-
-    // To DateTime
-    DateTime dateTime = UnixTime.ToDateTime(sampleUnixTimestamp);
-    Console.WriteLine(dateTime);
-    // Output: 13/10/2014 12:12:35
-}
+// Extension methods
+long DateTime.ToUnixTimeSeconds(castToUtc = false);
+long DateTime.ToUnixTimeMilliseconds(castToUtc = false);
+DateTimeOffset DateTime.ToDateTimeOffsetUtc(DateTimeKind? overrideKind)
 ```
-Alternatively you can use `CoffeeTools.Extensions` for cleaner access to the methods.
-```csharp
-using CoffeeToolkit.Time;
-using CoffeeToolkit.Extensions;
 
-void DateTimeConversionsWithExtension() {
-    // Input
-    DateTime sampleTime = DateTime.Parse("2021-10-21 10:34:12.731");
-
-    // To Timestamp
-    int unixTimestamp = sampleTime.ToUnixTime();
-    Console.WriteLine(unixTimestamp);
-    // Output: 1634812452
-}
-```
+By default, all DateTime instances will interpret the UTC time and generate a UTC timestamp, even if the DateTime's kind is not UTC.  
+Setting `castToUtc` to true will cause the DateTime's literal time to be interpreted as UTC and generate a timestamp based on that, rather than the actual equivalent UTC time. This can be useful with non-UTC parsed timestamps.
